@@ -1,0 +1,32 @@
+import streamlit as st
+
+# Judul Aplikasi
+st.title("🧪 GraviTech")
+st.write("Aplikasi sederhana untuk menghitung persentase (%) kadar zat dalam analisis gravimetri.")
+
+st.divider()
+
+# Input Data dari Pengguna
+col1, col2 = st.columns(2)
+
+with col1:
+    massa_sampel = st.number_input("Masukkan Massa Sampel (gram):", min_value=0.0, step=0.0001, format="%.4f")
+    massa_endapan = st.number_input("Masukkan Massa Endapan/Analit (gram):", min_value=0.0, step=0.0001, format="%.4f")
+
+with col2:
+    faktor_gravimetri = st.number_input("Masukkan Faktor Gravimetri (FG):", min_value=0.0, value=1.0, step=0.0001, format="%.4f")
+    st.caption("ℹ️ *FG = (Ar Zat yang Dicari / Mr Endapan). Isi 1.0 jika tidak digunakan.*")
+
+# Tombol Hitung
+if st.button("Hitung % Kadar", type="primary"):
+    if massa_sampel <= 0:
+        st.error("❌ Massa sampel harus lebih besar dari nol!")
+    else:
+        # Rumus Gravimetri
+        kadar = (massa_endapan * faktor_gravimetri) / massa_sampel * 100
+        
+        # Tampilkan Hasil
+        st.success(f"### 🎉 Hasil: % Kadar = {kadar:.4f}%")
+        
+        # Info Tambahan
+        st.info(f"**Rumus:** (({massa_endapan} g × {faktor_gravimetri}) / {massa_sampel} g) × 100%")
